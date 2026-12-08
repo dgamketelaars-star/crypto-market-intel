@@ -12,6 +12,10 @@ is no backend, no account and no trade execution.
 > ⚠️ This is a learning and portfolio project. Nothing here is a trading signal or financial
 > advice.
 
+<p align="center">
+  <img src="docs/screenshots/comparison.jpg" alt="Comparison view: five analysis systems side by side for the same symbols" width="820">
+</p>
+
 ---
 
 ## Why I built it
@@ -48,6 +52,12 @@ where they share the same blind spot.
 | **Ichimoku Analysis** (D) | Ichimoku Cloud signals, with formulas checked against [pandas-ta-classic](https://github.com/xgboosted/pandas-ta-classic). |
 | **AI Meta Analyst** (E) | An LLM (Claude or GPT, your choice) reviews systems A–D and names any blind spots they share. Optional, and uses your own API key. |
 | **Vergelijken** | All systems side by side. |
+
+| Our analyst (A) | Open-source model (B) |
+|---|---|
+| <a href="docs/screenshots/analyst.jpg"><img src="docs/screenshots/analyst.jpg" alt="Setup cards with entry zone, stop, targets, signal strength and risk" width="400"></a> | <a href="docs/screenshots/open-source-model.jpg"><img src="docs/screenshots/open-source-model.jpg" alt="Supertrend strategy signals per symbol with source and licence" width="400"></a> |
+| **Smart-money concepts (C)** | **AI Meta Analyst (E)** |
+| <a href="docs/screenshots/smart-money-concepts.jpg"><img src="docs/screenshots/smart-money-concepts.jpg" alt="Liquidity sweep and structure setup with explanation" width="400"></a> | <a href="docs/screenshots/ai-meta-analyst.jpg"><img src="docs/screenshots/ai-meta-analyst.jpg" alt="LLM analysis with cost log, independent thesis and shared blind spots" width="400"></a> |
 
 The open-source systems are clean-room TypeScript reimplementations. Each one records its source
 repository, commit and the exact functions it is based on, so you can trace every rule back to

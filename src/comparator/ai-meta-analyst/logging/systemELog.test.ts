@@ -61,13 +61,17 @@ const USAGE: RunMetaAnalysisUsage = { inputTokens: 1000, outputTokens: 500, cach
 
 describe('estimateCostUsd', () => {
   it('computes cost from input/output tokens at the model\'s per-million pricing', () => {
-    const cost = estimateCostUsd('claude-opus-4-8', 1_000_000, 1_000_000, 0, 0);
-    expect(cost).toBeCloseTo(5.0 + 25.0, 5);
+    const cost = estimateCostUsd('claude-opus-5-5', 1_000_000, 1_000_000, 0, 0);
+    expect(cost).toBeCloseTo(4.0 + 20.0, 5);
   });
 
-  it('prices cache reads at roughly 0.1x and cache writes at roughly 1.25x the input rate for Anthropic', () => {
-    const cost = estimateCostUsd('claude-opus-4-8', 0, 0, 1_000_000, 1_000_000);
-    expect(cost).toBeCloseTo(5.0 * 0.1 + 5.0 * 1.25, 5);
+  it('prices cache reads below the input rate and cache writes at roughly 1.25x the input rate for Anthropic', () => {
+    const cost = estimateCostUsd('claude-opus-5-5', 0, 0, 1_000_000, 1_000_000);
+    expect(cost).toBeCloseTo(4.0 * 0.05 + 4.0 * 1.25, 5);
+  });
+
+  it('still prices models that are no longer selectable, for records saved before the switch', () => {
+    expect(estimateCostUsd('claude-opus-4-8', 1_000_000, 1_000_000, 0, 0)).toBeCloseTo(5.0 + 25.0, 5);
   });
 
   it('prices OpenAI cache reads at 0.5x with no cache-write premium', () => {
@@ -82,7 +86,7 @@ describe('estimateCostUsd', () => {
 
 describe('createSuccessLogEntry', () => {
   it('sums token usage and cost across both phases', () => {
-    const record = createSystemERecord('BTCUSDT', 'anthropic', 'claude-opus-4-8', 'automatic', 'strong_consensus', [], phase1(), phase2(), USAGE, USAGE, NOW);
+    const record = createSystemERecord('BTCUSDT', 'anthropic', 'claude-opus-5-5', 'automatic', 'strong_consensus', [], phase1(), phase2(), USAGE, USAGE, NOW);
     const entry = createSuccessLogEntry(record);
     expect(entry.inputTokens).toBe(2000);
     expect(entry.outputTokens).toBe(1000);
@@ -94,7 +98,7 @@ describe('createSuccessLogEntry', () => {
     const record = createSystemERecord(
       'BTCUSDT',
       'anthropic',
-      'claude-opus-4-8',
+      'claude-opus-5-5',
       'automatic',
       'disagreement',
       [],
@@ -145,7 +149,7 @@ describe('createFailureLogEntry', () => {
       errorType: 'rate_limit_error',
       errorMessage: 'Rate limit bereikt',
       provider: 'anthropic',
-      model: 'claude-opus-4-8',
+      model: 'claude-opus-5-5',
       phase1Usage: USAGE,
       initialDecision: 'LONG',
       initialConfidence: 'medium',

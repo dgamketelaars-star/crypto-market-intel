@@ -60,7 +60,9 @@ async function callAnthropicStructured<T>(apiKey: string, model: SystemEModel, s
       thinking: { type: 'adaptive' },
       system: [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content: userContent }],
-      output_config: { format: { type: 'json_schema', schema } },
+      // Explicit: Claude Opus 5.5 and Haiku 5.5 default to 'medium' effort; 'high' keeps the depth
+      // the analysis had on Opus 4.8, where 'high' was the default.
+      output_config: { effort: 'high', format: { type: 'json_schema', schema } },
     });
 
     if (response.stop_reason === 'refusal') {

@@ -43,7 +43,7 @@ describe('systemERecordPersistence — old-schema records', () => {
       id: 'BTCUSDT-E-1700000000000',
       symbol: 'BTCUSDT',
       generatedAt: 1_700_000_000_000,
-      model: 'claude-opus-4-8',
+      model: 'claude-opus-5-5',
       selectionReason: 'strong_consensus',
       inputSystemsSnapshot: [],
       result: { finalDecision: 'LONG', confidence: 'medium' }, // old single-phase shape
@@ -61,7 +61,7 @@ describe('systemERecordPersistence — old-schema records', () => {
       symbol: 'ETHUSDT',
       generatedAt: 1_700_000_000_000,
       provider: 'anthropic',
-      model: 'claude-opus-4-8',
+      model: 'claude-opus-5-5',
       triggerType: 'manual',
       selectionReason: null,
       inputSystemsSnapshot: [],

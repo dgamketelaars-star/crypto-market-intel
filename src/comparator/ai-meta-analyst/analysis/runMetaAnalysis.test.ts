@@ -60,16 +60,16 @@ describe('runPhase1Analysis — Anthropic', () => {
       stop_reason: 'end_turn',
       content: [{ type: 'text', text: validPhase1Json() }],
       usage: { input_tokens: 100, output_tokens: 50, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 },
-      model: 'claude-opus-4-8',
+      model: 'claude-opus-5-5',
     });
-    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-4-8', market: MARKET });
+    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-5-5', market: MARKET });
     expect(outcome.ok).toBe(true);
     if (outcome.ok) expect(outcome.result.decision).toBe('LONG');
   });
 
   it('does NOT fabricate a NO_TRADE result on a refusal — it reports failure instead', async () => {
     anthropicCreate.mockResolvedValue({ stop_reason: 'refusal', content: [] });
-    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-4-8', market: MARKET });
+    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-5-5', market: MARKET });
     expect(outcome.ok).toBe(false);
     if (!outcome.ok) expect(outcome.errorType).toBe('refusal');
   });
@@ -79,22 +79,22 @@ describe('runPhase1Analysis — Anthropic', () => {
       stop_reason: 'end_turn',
       content: [{ type: 'text', text: '{not valid json' }],
       usage: { input_tokens: 10, output_tokens: 5 },
-      model: 'claude-opus-4-8',
+      model: 'claude-opus-5-5',
     });
-    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-4-8', market: MARKET });
+    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-5-5', market: MARKET });
     expect(outcome.ok).toBe(false);
   });
 
   it('does NOT fabricate a NO_TRADE result on an SDK/network error — it reports failure instead', async () => {
     anthropicCreate.mockRejectedValue(new Error('network down'));
-    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-4-8', market: MARKET });
+    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-5-5', market: MARKET });
     expect(outcome.ok).toBe(false);
     if (!outcome.ok) expect(outcome.errorType).toBe('unknown_error');
   });
 
   it('redacts an API key that leaks into an error message', async () => {
     anthropicCreate.mockRejectedValue(new Error('failed for key sk-ant-api03-abcdefghijklmnopqrstuvwxyz1234567890'));
-    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-4-8', market: MARKET });
+    const outcome = await runPhase1Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-5-5', market: MARKET });
     expect(outcome.ok).toBe(false);
     if (!outcome.ok) {
       expect(outcome.errorMessage).not.toContain('abcdefghijklmnopqrstuvwxyz1234567890');
@@ -140,10 +140,10 @@ describe('runPhase2Analysis', () => {
         },
       ],
       usage: { input_tokens: 10, output_tokens: 5 },
-      model: 'claude-opus-4-8',
+      model: 'claude-opus-5-5',
     });
 
-    const outcome = await runPhase2Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-4-8', symbol: 'BTCUSDT', phase1, systemSummaries: summaries });
+    const outcome = await runPhase2Analysis({ provider: 'anthropic', apiKey: 'sk-ant-test', model: 'claude-opus-5-5', symbol: 'BTCUSDT', phase1, systemSummaries: summaries });
     expect(outcome.ok).toBe(true);
     // The call's user content must have included phase 1's own decision — proving phase 2 was built from the passed-in phase1, not from scratch.
     const sentUserContent = anthropicCreate.mock.calls[0][0].messages[0].content as string;

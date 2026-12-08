@@ -1,34 +1,105 @@
-# Market Intel
+# 📈 Market Intel
 
-A deterministic, rule-based crypto market intelligence dashboard built on live Binance USDⓈ-M Futures data. No backend, no LLM, no social/news feeds, no wallet or trade-execution integration — everything is computed client-side from public market data.
+**Don't simplify the market. Make the market easier to understand.**
 
-**Live:** https://dgamketelaars-star.github.io/crypto-market-intel/
+Market Intel is a crypto market intelligence dashboard built on live Binance USDⓈ-M Futures data.
+It runs five independent analysis systems side by side on the same market and explains, in plain
+language, *why* each one does or doesn't see a trade setup. Everything runs in the browser: there
+is no backend, no account and no trade execution.
 
-## What it does
+**[▶ Open the live dashboard](https://dgamketelaars-star.github.io/crypto-market-intel/)**
 
-- Streams live price, funding, open interest and candle data for the Top-20 USDⓈ-M Futures symbols (plus BTC and ETH) directly from Binance's public REST/WebSocket API.
-- Runs a layered intelligence pipeline (`src/intelligence/`) that reads market regime → higher-timeframe structure → trend/momentum/volume confirmation → volatility/derivatives/BTC-ETH context, and only then forms a coherent LONG/SHORT thesis — or explicitly concludes **no thesis** rather than forcing one.
-- Builds structure-first entry zones, stoplosses and targets from a valid thesis (never an arbitrary price-plus-ATR shortcut), classifies day-trade vs. swing-trade horizon as an input to planning (not a result of it), and computes an independent Signal Strength and Risk rating.
-- Tracks published setups through a full lifecycle (candidate → active → invalidated/completed/expired) and persists them locally in the browser.
+> ⚠️ This is a learning and portfolio project. Nothing here is a trading signal or financial
+> advice.
 
-Nothing here is a trading signal or financial advice — it's a transparent, explainable read of public market structure.
+---
+
+## Why I built it
+
+Most crypto dashboards either throw dozens of indicators at you or hand you a "BUY" button with no
+reasoning. I wanted the opposite: a tool that reads market structure step by step, shows its
+evidence, and is allowed to say **"no thesis"** when the market isn't clear, instead of forcing a
+trade. Running several different approaches next to each other also shows where they agree, and
+where they share the same blind spot.
+
+## Features
+
+- **Live market data.** Price, funding, open interest and candles for the top-20 futures symbols
+  (plus BTC and ETH), streamed straight from Binance's public REST and WebSocket API.
+- **Layered decision pipeline.** Market regime → higher-timeframe structure → trend, momentum and
+  volume confirmation → volatility, derivatives and BTC/ETH context. Only then does it form a
+  LONG or SHORT thesis, or explicitly conclude that there is none.
+- **Structure-first trade plans.** Entry zones, stops and targets come from actual market
+  structure, not from a fixed "price ± ATR" shortcut. Day-trade or swing horizon is decided first,
+  as an input to the plan.
+- **Separate strength and risk scores**, so a strong setup can still be flagged as risky.
+- **Setup lifecycle tracking.** Candidate → active → invalidated, completed or expired, saved
+  locally in your browser.
+- **Explanations everywhere.** Every setup has a "why this stands out" view, and trading terms are
+  explained inline.
+
+## Five systems, one market
+
+| Tab | Approach |
+|---|---|
+| **Onze analist** (A) | My own rule-based engine: the layered pipeline described above. |
+| **Open-source model** (B) | A Supertrend triple-confirmation strategy, reimplemented in TypeScript from [freqtrade-strategies](https://github.com/freqtrade/freqtrade-strategies). |
+| **Onafhankelijke analyse** (C) | Smart-money concepts (swing highs/lows, BOS/CHOCH, liquidity sweeps), based on [smart-money-concepts](https://github.com/joshyattridge/smart-money-concepts). |
+| **Ichimoku Analysis** (D) | Ichimoku Cloud signals, with formulas checked against [pandas-ta-classic](https://github.com/xgboosted/pandas-ta-classic). |
+| **AI Meta Analyst** (E) | An LLM (Claude or GPT, your choice) reviews systems A–D and names any blind spots they share. Optional, and uses your own API key. |
+| **Vergelijken** | All systems side by side. |
+
+The open-source systems are clean-room TypeScript reimplementations. Each one records its source
+repository, commit and the exact functions it is based on, so you can trace every rule back to
+where it came from.
+
+## Tech stack
+
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS
+- **Data:** Binance USDⓈ-M Futures public REST and WebSocket API
+- **AI (optional):** Anthropic and OpenAI SDKs, called directly from the browser
+- **Quality:** Vitest + Testing Library (660+ tests), oxlint, TypeScript type checking
+- **Deployment:** GitHub Actions → GitHub Pages
 
 ## Architecture
 
-- `src/services/binance/` — REST + WebSocket client for Binance USDⓈ-M Futures public endpoints.
-- `src/store/`, `src/analysis/` — live market-data store and the underlying indicator/structure calculations.
-- `src/intelligence/` — the evidence-synthesis and thesis-decision pipeline: regime classification, market structure (BOS/CHOCH/retest), trend/momentum/volume/volatility/derivatives/market-context evidence categories, the LONG/SHORT/NO-THESIS decision flow, and structure-first trade planning.
-- `src/setups/` — setup lifecycle state machine, persistence, and UI-facing types.
-- `src/components/` — the dashboard UI.
+```
+src/
+├── services/binance/   REST + WebSocket client for the public futures API
+├── store/              live market-data store and symbol universe
+├── analysis/           indicators (EMA, RSI, MACD, ADX, ATR, VWAP, OBV, …) and market structure
+├── intelligence/       evidence synthesis and the LONG / SHORT / NO-THESIS decision flow
+├── setups/             setup families, scoring, trade levels, lifecycle and persistence
+├── comparator/         systems B–E and the comparison view
+└── components/         dashboard UI
+```
 
-## Local development
+`scripts/structuralSanityCheck.ts` replays real historical candles through the pipeline and
+reports how it classified market regime and structure, so wrong classifications show up before
+new layers are built on top. It checks correctness only; it doesn't measure profitability.
+
+## Security and privacy
+
+- **No backend, no accounts.** All analysis runs in your browser on public market data.
+- **Bring your own key.** The AI Meta Analyst is off unless you enter your own Anthropic or OpenAI
+  API key. The key is stored only in your browser's localStorage and sent only to that provider.
+  It is never committed and never sent to a server of this project. Key-like strings are redacted
+  from logs and error messages.
+- **Content Security Policy.** The production build only runs its own scripts and can only connect
+  to Binance, Anthropic and OpenAI. Injected code couldn't run, and couldn't send a stored key
+  anywhere else.
+
+## Run it locally
+
+Requires Node.js 22+.
 
 ```bash
 npm install
 npm run dev      # start the dev server
 npm test         # run the test suite
 npm run build    # typecheck + production build
-npm run lint      # oxlint
+npm run lint     # oxlint
 ```
 
-Deployment to GitHub Pages happens automatically via `.github/workflows/deploy-pages.yml` on every push to `main`.
+Every push to `main` is built and deployed to GitHub Pages by
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).

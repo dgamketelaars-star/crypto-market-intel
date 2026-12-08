@@ -107,16 +107,16 @@ describe('runPhase1Analysis — OpenAI', () => {
     openaiCreate.mockResolvedValue({
       choices: [{ finish_reason: 'stop', message: { content: validPhase1Json() } }],
       usage: { prompt_tokens: 100, completion_tokens: 50 },
-      model: 'gpt-4o',
+      model: 'gpt-6.2-sol',
     });
-    const outcome = await runPhase1Analysis({ provider: 'openai', apiKey: 'sk-test', model: 'gpt-4o', market: MARKET });
+    const outcome = await runPhase1Analysis({ provider: 'openai', apiKey: 'sk-test', model: 'gpt-6.2-sol', market: MARKET });
     expect(outcome.ok).toBe(true);
     if (outcome.ok) expect(outcome.result.setupQuality).toBe('B');
   });
 
   it('does NOT fabricate a NO_TRADE result on a content_filter refusal', async () => {
     openaiCreate.mockResolvedValue({ choices: [{ finish_reason: 'content_filter', message: { content: null } }] });
-    const outcome = await runPhase1Analysis({ provider: 'openai', apiKey: 'sk-test', model: 'gpt-4o', market: MARKET });
+    const outcome = await runPhase1Analysis({ provider: 'openai', apiKey: 'sk-test', model: 'gpt-6.2-sol', market: MARKET });
     expect(outcome.ok).toBe(false);
     if (!outcome.ok) expect(outcome.errorType).toBe('refusal');
   });

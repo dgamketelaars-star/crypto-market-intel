@@ -14,16 +14,16 @@
 export type SystemEProvider = 'anthropic' | 'openai';
 
 export type AnthropicModel = 'claude-opus-5-5' | 'claude-sonnet-5-5' | 'claude-haiku-5-5';
-export type OpenAIModel = 'gpt-4o' | 'gpt-4o-mini';
+export type OpenAIModel = 'gpt-6.2-astra' | 'gpt-6.2-sol' | 'gpt-6.1-terra' | 'gpt-6-luna';
 export type SystemEModel = AnthropicModel | OpenAIModel;
 
 export const DEFAULT_PROVIDER: SystemEProvider = 'anthropic';
 export const AVAILABLE_ANTHROPIC_MODELS: AnthropicModel[] = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'];
-export const AVAILABLE_OPENAI_MODELS: OpenAIModel[] = ['gpt-4o', 'gpt-4o-mini'];
+export const AVAILABLE_OPENAI_MODELS: OpenAIModel[] = ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna'];
 
 const DEFAULT_MODEL_BY_PROVIDER: Record<SystemEProvider, SystemEModel> = {
   anthropic: 'claude-opus-5-5',
-  openai: 'gpt-4o',
+  openai: 'gpt-6.2-sol',
 };
 
 const AVAILABLE_MODELS_BY_PROVIDER: Record<SystemEProvider, SystemEModel[]> = {

@@ -115,7 +115,7 @@ describe('createSuccessLogEntry', () => {
   });
 
   it('records no change when phase 2 keeps phase 1\'s decision', () => {
-    const record = createSystemERecord('BTCUSDT', 'openai', 'gpt-4o', 'manual', null, [], phase1({ decision: 'LONG' }), phase2({ finalDecision: 'LONG' }), USAGE, USAGE, NOW);
+    const record = createSystemERecord('BTCUSDT', 'openai', 'gpt-6.2-sol', 'manual', null, [], phase1({ decision: 'LONG' }), phase2({ finalDecision: 'LONG' }), USAGE, USAGE, NOW);
     const entry = createSuccessLogEntry(record);
     expect(entry.decisionChangedAfterAD).toBe(false);
     expect(entry.triggerType).toBe('manual');

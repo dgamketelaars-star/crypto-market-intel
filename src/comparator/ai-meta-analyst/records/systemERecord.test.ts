@@ -65,7 +65,7 @@ describe('createSystemERecord', () => {
   });
 
   it('records a null selectionReason for a manual trigger', () => {
-    const record = createSystemERecord('ETHUSDT', 'openai', 'gpt-4o', 'manual', null, [], phase1(), phase2(), USAGE, USAGE, NOW);
+    const record = createSystemERecord('ETHUSDT', 'openai', 'gpt-6.2-sol', 'manual', null, [], phase1(), phase2(), USAGE, USAGE, NOW);
     expect(record.triggerType).toBe('manual');
     expect(record.selectionReason).toBeNull();
   });

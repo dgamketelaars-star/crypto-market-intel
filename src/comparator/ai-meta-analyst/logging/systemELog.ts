@@ -54,6 +54,12 @@ type ModelPricing = { input: number; output: number; cacheReadDiscount: number; 
 // then models that are no longer selectable but may still appear on records saved before the switch.
 const PRICING_USD_PER_MILLION_TOKENS: Record<SystemEModel, ModelPricing> & Record<string, ModelPricing> = {
   // Claude Haiku 5.5: price for prompts up to 100K tokens (System E prompts are ~8K).
+  // OpenAI GPT-6: list prices per OpenAI's model overview (Dec 2026). Cached-input discount assumed
+  // at 0.5x, as for earlier OpenAI models; the exact cached price wasn't in the overview.
+  'gpt-6.2-astra': { input: 8.0, output: 40.0, cacheReadDiscount: 0.5, cacheWriteMultiplier: 0 },
+  'gpt-6.2-sol': { input: 2.0, output: 10.0, cacheReadDiscount: 0.5, cacheWriteMultiplier: 0 },
+  'gpt-6.1-terra': { input: 1.0, output: 5.0, cacheReadDiscount: 0.5, cacheWriteMultiplier: 0 },
+  'gpt-6-luna': { input: 0.1, output: 0.5, cacheReadDiscount: 0.5, cacheWriteMultiplier: 0 },
   'claude-opus-5-5': { input: 4.0, output: 20.0, cacheReadDiscount: 0.05, cacheWriteMultiplier: 1.25 },
   'claude-sonnet-5-5': { input: 2.0, output: 10.0, cacheReadDiscount: 0.05, cacheWriteMultiplier: 1.25 },
   'claude-haiku-5-5': { input: 0.1, output: 0.5, cacheReadDiscount: 0.1, cacheWriteMultiplier: 1.25 },

@@ -113,3 +113,9 @@ npm run lint     # oxlint
 
 Every push to `main` is built and deployed to GitHub Pages by
 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+
+## License
+
+[MIT](LICENSE). Systems B, C and D are independent TypeScript reimplementations; the original
+projects they are based on keep their own licences (see the table above and each system's
+`metadata/provenance.ts`).

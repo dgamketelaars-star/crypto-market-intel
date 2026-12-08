@@ -21,7 +21,7 @@ export const SYSTEM_B_PROVENANCE = {
   licenceUrl: 'https://github.com/freqtrade/freqtrade-strategies/blob/main/LICENSE',
   importedAt: '2026-07-17',
   reimplementationApproach:
-    'Clean-room reimplementation in original TypeScript from the documented indicator formulas and entry/exit/stop/ROI/trailing rules. No Python source was copied or translated line-by-line — this avoids GPL-3.0 copyleft attaching to this (currently unlicensed) project while still faithfully reproducing the upstream logic.',
+    'Clean-room reimplementation in original TypeScript from the documented indicator formulas and entry/exit/stop/ROI/trailing rules. No Python source was copied or translated line-by-line — this avoids GPL-3.0 copyleft attaching to this MIT-licensed project while still faithfully reproducing the upstream logic.',
   upstreamEndorsementDisclaimer:
     'This is an independent reimplementation for research/comparison purposes. The upstream author has not reviewed or endorsed this project.',
   modificationsFromUpstream: [
